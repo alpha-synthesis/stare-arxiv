@@ -1,0 +1,248 @@
+{
+  "baselines": [
+    "buy_and_hold (entry at first open, costs)",
+    "buy_and_hold_reenter (rule diagnostic only: re-buys EW when the signal is back <= tau)",
+    "equal_weight monthly (costs)",
+    "equal_weight daily (costs)",
+    "inverse_vol 63d monthly",
+    "min_variance Ledoit-Wolf 252d monthly",
+    "momentum 12-1 top10 monthly",
+    "all_cash",
+    "legacy EW daily no cost (audit reference only)"
+  ],
+  "data": {
+    "adjustment": "Yahoo auto_adjust=True (OHLC split+dividend adjusted)",
+    "calendar": "dates with complete positive OHLC for all 28 tickers",
+    "excluded": {
+      "DWDP/DOW": "DWDP delisted; DOW listed 2019-03-20",
+      "WBA": "not served by Yahoo (delisted 2025)"
+    },
+    "file": "ohlcv_adjusted.csv",
+    "first_date": "2008-03-19",
+    "last_date": "2020-12-31",
+    "sha256": "6b00d0d23df0c8ba5c77e96f76b76c25d14a0bf4a0106fdcdd1860894bbfd667",
+    "universe": [
+      "AAPL",
+      "AXP",
+      "BA",
+      "CAT",
+      "CSCO",
+      "CVX",
+      "DIS",
+      "GS",
+      "HD",
+      "IBM",
+      "INTC",
+      "JNJ",
+      "JPM",
+      "KO",
+      "MCD",
+      "MMM",
+      "MRK",
+      "MSFT",
+      "NKE",
+      "PFE",
+      "PG",
+      "RTX",
+      "TRV",
+      "UNH",
+      "V",
+      "WMT",
+      "XOM",
+      "BAC"
+    ]
+  },
+  "drl": {
+    "action_map": "softmax(3.0 * a), a in [-1,1]^29",
+    "algos": [
+      "a2c",
+      "ppo",
+      "ddpg",
+      "td3"
+    ],
+    "checkpoint_every": 100000,
+    "device": "CPU for a2c/ppo, CUDA for ddpg/td3 when available",
+    "hyperparameter_status": "inherited fixed configurations (Optuna 2026-04-29, old observation); not re-tuned",
+    "hyperparameters": {
+      "a2c": {
+        "ent_coef": 4.831596208381844e-06,
+        "gamma": 0.999,
+        "learning_rate": 0.00044303752452182633,
+        "n_steps": 256
+      },
+      "ddpg": {
+        "batch_size": 64,
+        "buffer_size": 50000,
+        "gamma": 0.999,
+        "learning_rate": 0.0002690993531147841,
+        "noise_std": 0.1,
+        "tau": 0.001
+      },
+      "ppo": {
+        "batch_size": 128,
+        "clip_range": 0.1,
+        "gamma": 0.95,
+        "learning_rate": 1.3017436180109315e-05,
+        "n_steps": 512
+      },
+      "td3": {
+        "batch_size": 64,
+        "buffer_size": 500000,
+        "gamma": 0.99,
+        "learning_rate": 0.0028217853982912605,
+        "policy_delay": 3,
+        "tau": 0.005
+      }
+    },
+    "model_used_for_evaluation": "final model at 1M steps (no checkpoint selection)",
+    "reward": "log(V(d_{k+1})/V(d_k)) net of costs",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "timesteps": 1000000,
+    "training_regime": "liquidation rule off"
+  },
+  "engine": {
+    "action": "target weights over 28 assets + CASH, long-only, fractional shares",
+    "cost_rate_main": 0.0005,
+    "cost_rate_sensitivity": [
+      0.001,
+      0.002
+    ],
+    "execution": "decide at close d_k, execute at open d_{k+1}, mark at close d_{k+1}",
+    "initial_capital": 1000000.0,
+    "liquidation_rule_main": "off"
+  },
+  "features": {
+    "asset": [
+      "norm_price",
+      "macd_rel",
+      "rsi",
+      "stoch_k",
+      "fr20"
+    ],
+    "computed_on": "full continuous history",
+    "first_fully_valid_date": "2009-03-20",
+    "norm_window": 252,
+    "turbulence_window": 252
+  },
+  "inference": {
+    "B": 10000,
+    "block": "Politis-White automatic (circular) on the reference and agent mean series, max, rounded up; sensitivity {5,10,21,42,63}",
+    "families": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+    ],
+    "multiplicity": "Holm within each declared family",
+    "not_reported": [
+      "DSR_50",
+      "PSR as probability of skill",
+      "mean MinTRL"
+    ],
+    "primary_reference": "buy_and_hold",
+    "resampling": "joint: seeds/runs resampled with replacement x circular blocks of the shared calendar (same indices for all series)",
+    "statistic": "annualized Sharpe of daily simple returns, rf = 0"
+  },
+  "liquidation_rule_diagnostic": {
+    "override": "executed target = 100% cash at open d_{k+1}",
+    "signal": "turbulence(d_k), returns up to d_k",
+    "tau_source": "percentiles of the index over the training segment (1709 days)",
+    "taus": {
+      "legacy_200": 200.0,
+      "train_p95": 79.4803522987311,
+      "train_p99": 160.39990932273776,
+      "train_p99.6": 198.76876890336763,
+      "train_p99.9": 264.4245544255198
+    }
+  },
+  "llm": {
+    "conditions": [
+      "pseudonym",
+      "ticker"
+    ],
+    "dates_in_prompt": "none (no calendar date, no day index)",
+    "fallback": "no trade, logged; run flagged if fallback rate > 2%",
+    "main_condition": "pseudonym",
+    "max_attempts_per_decision": 3,
+    "models": {
+      "anthropic/claude-sonnet-4.6": {
+        "max_tokens": 600,
+        "provider": {
+          "allow_fallbacks": false,
+          "order": [
+            "anthropic"
+          ]
+        },
+        "reasoning": null,
+        "temperature": 0.1
+      },
+      "google/gemini-3-flash-preview": {
+        "max_tokens": 4000,
+        "provider": {
+          "allow_fallbacks": false,
+          "order": [
+            "google-ai-studio"
+          ]
+        },
+        "reasoning": {
+          "effort": "low"
+        },
+        "temperature": 0.1
+      },
+      "google/gemma-3-27b-it": {
+        "max_tokens": 600,
+        "provider": {
+          "allow_fallbacks": false,
+          "order": [
+            "deepinfra/fp8"
+          ]
+        },
+        "reasoning": null,
+        "temperature": 0.1
+      },
+      "openai/gpt-5.4": {
+        "max_tokens": 4000,
+        "provider": {
+          "allow_fallbacks": false,
+          "order": [
+            "openai"
+          ]
+        },
+        "reasoning": {
+          "effort": "low"
+        },
+        "temperature": null
+      }
+    },
+    "pseudonym_seed": 20261104,
+    "runs_per_model_condition": 10,
+    "state": "the 169 numbers of the DRL observation, rounded to 4 decimals",
+    "strategy_stage": true
+  },
+  "protocol_version": "stare-r2-v1",
+  "segments": {
+    "test": [
+      "2019-01-02",
+      "2020-12-31"
+    ],
+    "train": [
+      "2009-03-20",
+      "2015-12-31"
+    ],
+    "validation": [
+      "2016-01-04",
+      "2018-12-31"
+    ]
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "identity": {
+    "config": {
+      "model_id": "anthropic/claude-sonnet-4.6",
+      "condition": "pseudonym",
+      "temperature": 0.1,
+      "max_tokens": 2400,
+      "max_attempts": 3,
+      "strategy_stage": true,
+      "pseudonym_seed": 20261104,
+      "row_order_seed": 20261105,
+      "cost_bps": 5.0,
+      "extra_params": {
+        "provider": {
+          "order": [
+            "anthropic"
+          ],
+          "allow_fallbacks": false
+        }
+      },
+      "expected_provider": "Anthropic",
+      "accepted_models": [
+        "anthropic/claude-sonnet-4.6",
+        "anthropic/claude-4.6-sonnet"
+      ],
+      "list_price": {
+        "prompt": 3e-06,
+        "completion": 1.5e-05,
+        "cache_read": 3e-07
+      }
+    },
+    "client": "openrouter",
+    "labels": [
+      "A05",
+      "A11",
+      "A18",
+      "A22",
+      "A17",
+      "A21",
+      "A06",
+      "A14",
+      "A01",
+      "A27",
+      "A10",
+      "A26",
+      "A04",
+      "A20",
+      "A15",
+      "A03",
+      "A08",
+      "A12",
+      "A09",
+      "A16",
+      "A19",
+      "A28",
+      "A24",
+      "A25",
+      "A07",
+      "A13",
+      "A02",
+      "A23"
+    ],
+    "row_order": [
+      5,
+      12,
+      14,
+      9,
+      24,
+      16,
+      20,
+      2,
+      13,
+      8,
+      1,
+      3,
+      10,
+      25,
+      26,
+      27,
+      11,
+      23,
+      0,
+      6,
+      17,
+      4,
+      15,
+      18,
+      7,
+      19,
+      22,
+      21
+    ],
+    "tickers": [
+      "AAPL",
+      "AXP",
+      "BA",
+      "CAT",
+      "CSCO",
+      "CVX",
+      "DIS",
+      "GS",
+      "HD",
+      "IBM",
+      "INTC",
+      "JNJ",
+      "JPM",
+      "KO",
+      "MCD",
+      "MMM",
+      "MRK",
+      "MSFT",
+      "NKE",
+      "PFE",
+      "PG",
+      "RTX",
+      "TRV",
+      "UNH",
+      "V",
+      "WMT",
+      "XOM",
+      "BAC"
+    ],
+    "segment": [
+      "2019-01-02",
+      "2020-12-31"
+    ],
+    "engine": {
+      "initial_capital": 1000000.0,
+      "cost_rate": 0.0005,
+      "tau": null
+    },
+    "data_sha256": "6b00d0d23df0c8ba5c77e96f76b76c25d14a0bf4a0106fdcdd1860894bbfd667",
+    "protocol": "stare-r2-v6",
+    "mock": false
+  },
+  "run_meta": {
+    "run_index": 3,
+    "protocol": "stare-r2-v6",
+    "mock": false
+  },
+  "sessions": [
+    {
+      "utc": "2026-11-12T00:15:54Z",
+      "code_rev": "b2a06ee43c1186e9bfbe592591b49b9de420309f",
+      "code_tree": "64f064b6c4dbd73f22d33b4c3a6e13553071ca7f",
+      "env": {
+        "python": "3.12.3",
+        "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+        "code_rev": "b2a06ee43c1186e9bfbe592591b49b9de420309f",
+        "code_tree": "64f064b6c4dbd73f22d33b4c3a6e13553071ca7f",
+        "torch": "2.11.0+cu130",
+        "sb3": "2.8.0",
+        "cuda": true
+      }
+    },
+    {
+      "utc": "2026-11-12T01:19:46Z",
+      "code_rev": "b2a06ee43c1186e9bfbe592591b49b9de420309f",
+      "code_tree": "64f064b6c4dbd73f22d33b4c3a6e13553071ca7f",
+      "env": {
+        "python": "3.12.3",
+        "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+        "code_rev": "b2a06ee43c1186e9bfbe592591b49b9de420309f",
+        "code_tree": "64f064b6c4dbd73f22d33b4c3a6e13553071ca7f",
+        "torch": "2.11.0+cu130",
+        "sb3": "2.8.0",
+        "cuda": true
+      }
+    }
+  ],
+  "status": "complete",
+  "budget_last": {
+    "cap_usd": 260.0,
+    "spent_usd": 68.96348917799921,
+    "pending_usd": 0.3784379499999992,
+    "adjust_usd": 0.0,
+    "attempts": 6653
+  },
+  "budget_events": [
+    {
+      "utc": "2026-11-12T01:19:46Z",
+      "stale_reservations_charged": 1
+    }
+  ]
+}

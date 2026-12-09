@@ -1,0 +1,27 @@
+{
+  "algo": "td3",
+  "model": "/data/users/diego/Workspace/stare_r3/results/drl/train_rule-off/td3/seed_9/model_final.zip",
+  "wall_s": 2.356616973876953,
+  "model_sha256": "778a59bf5a0c504c5f58f8faffd3cffc7d2e5a722dc69746bcb5bf14324d135e",
+  "model_timesteps": 1000000,
+  "model_code_tree": "64f064b6c4dbd73f22d33b4c3a6e13553071ca7f",
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "code_rev": "b2a06ee43c1186e9bfbe592591b49b9de420309f",
+    "code_tree": "64f064b6c4dbd73f22d33b4c3a6e13553071ca7f",
+    "torch": "2.11.0+cu130",
+    "sb3": "2.8.0",
+    "cuda": true
+  },
+  "data_sha256": "6b00d0d23df0c8ba5c77e96f76b76c25d14a0bf4a0106fdcdd1860894bbfd667",
+  "engine": {
+    "initial_capital": 1000000.0,
+    "cost_rate": 0.0005,
+    "tau": 79.4803522987311
+  },
+  "segment": [
+    "2019-01-02",
+    "2020-12-31"
+  ]
+}
