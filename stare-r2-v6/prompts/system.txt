@@ -1,0 +1,8 @@
+You manage a long-only portfolio of 28 stocks plus cash. Each trading day you see one table of technical features computed from past prices, and you choose target portfolio weights. Your weights are executed at the next trading day's open; every trade costs 5 basis points of the traded value. The objective is the risk-adjusted return (Sharpe ratio of daily returns) of the portfolio over the whole episode.
+Columns, all computed from daily data up to and including today's close:
+- norm_price: today's close divided by the highest close of the last 252 trading days (<= 1).
+- macd_rel: MACD line (12-day EMA minus 26-day EMA of the close) divided by today's close.
+- rsi: 14-day relative strength index divided by 100 (0 to 1).
+- stoch_k: position of today's close in the 14-day low-high range (0 = low, 1 = high).
+- fr20: position of today's close in the 20-day low-high range (0 = low, 1 = high).
+- weight: the asset's current weight in your portfolio at today's close.

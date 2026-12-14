@@ -1,4 +1,4 @@
-# STARE: Statistical Testing of Algorithmic Robustness in Evaluation
+# STARE: A Statistical Evaluation Framework for Financial Trading Agents
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
@@ -7,12 +7,18 @@
 
 ---
 
+## Revised experiments: protocol stare-r2-v6
+
+The experiments reported in the paper ran under protocol `stare-r2-v6`, with the implementation in [`stare_r2/`](stare_r2/) and the manifest in [`configs/stare_r2/`](configs/stare_r2/). They did not use the framework code described in the sections below, which documents the original submission. [`stare-r2-v6/README.md`](stare-r2-v6/README.md) explains how to rebuild Table 1 from the recorded runs without any API call, and describes the run records, prompts and scripts distributed with this version.
+
+---
+
 ## 1. Installation
 
 Supported Python versions: 3.10 to 3.13 (Python 3.14 is not supported by a dependency stack that includes numba).
 
 ```bash
-git clone https://github.com/submission-stare/STARE.git && cd STARE
+git clone https://github.com/alpha-synthesis/stare-arxiv.git && cd stare-arxiv
 conda create -n stare python=3.12 -y
 conda activate stare
 pip install -e .
@@ -153,7 +159,7 @@ STARE goes beyond simple Sharpe Ratio:
 
 ## 8. Full Paper Reproduction
 
-Reproduce all results (3 scenarios × 4 agents × 10 seeds = 120 runs):
+Reproduce all results of the original submission (3 scenarios × 4 agents × 10 seeds = 120 runs). For the revised experiments, see [`stare-r2-v6/README.md`](stare-r2-v6/README.md).
 
 ```bash
 bash scripts/reproduce_all.sh
@@ -208,11 +214,11 @@ bash scripts/reproduce_all.sh
 ## Citation
 
 ```bibtex
-@inproceedings{stare2026,
-  title     = {STARE: Statistical Testing of Algorithmic Robustness in Evaluation},
-  author    = {Anonymous},
-  booktitle = {NeurIPS},
-  year      = {2026}
+@misc{stare2026,
+  title  = {STARE: A Statistical Evaluation Framework for Financial Trading Agents},
+  author = {Bruno Caldas de Souza and Tiago Amaral Penteado de Jesus and Diego Silva Prado and Cristiano Bevitori Maffia De Oliveira},
+  year   = {2026},
+  note   = {arXiv preprint}
 }
 ```
 

@@ -1,0 +1,45 @@
+{
+  "algo": "ddpg",
+  "seed": 1,
+  "timesteps_target": 1000000,
+  "timesteps_done": 1000000,
+  "resumed_from": 0,
+  "wall_s_this_call": 32610.998015403748,
+  "device": "cuda",
+  "hyperparameters": {
+    "learning_rate": 0.0002690993531147841,
+    "buffer_size": 50000,
+    "batch_size": 64,
+    "tau": 0.001,
+    "gamma": 0.999,
+    "noise_std": 0.1
+  },
+  "training_action_noise": {
+    "type": "NormalActionNoise",
+    "mean": 0.0,
+    "sd": 0.10000000000000003,
+    "sd_min": 0.1,
+    "sd_max": 0.1
+  },
+  "kappa": 3.0,
+  "train_segment": [
+    "2009-03-20",
+    "2015-12-31"
+  ],
+  "engine": {
+    "initial_capital": 1000000.0,
+    "cost_rate": 0.0005,
+    "tau": null
+  },
+  "features_first_valid": "2009-03-20",
+  "data_sha256": "6b00d0d23df0c8ba5c77e96f76b76c25d14a0bf4a0106fdcdd1860894bbfd667",
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "code_rev": "b2a06ee43c1186e9bfbe592591b49b9de420309f",
+    "code_tree": "64f064b6c4dbd73f22d33b4c3a6e13553071ca7f",
+    "torch": "2.11.0+cu130",
+    "sb3": "2.8.0",
+    "cuda": true
+  }
+}

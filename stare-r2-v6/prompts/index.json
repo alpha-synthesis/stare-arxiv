@@ -1,0 +1,68 @@
+{
+  "system.txt": {
+    "runs": 40,
+    "sha256": "1f25d1ad8056d0b569336d576f832bd9a68f3dc7916e6b523a07ef7d81814a83"
+  },
+  "strategy_user_step0.txt": {
+    "runs": 40,
+    "sha256": "2eab46767719f3812cb5821adfd20f99ea4908c2f27ca34d33b8d559b9b1c606"
+  },
+  "decision_user_step0_1.txt": {
+    "first_line": "Committed style: mean_reversion.",
+    "runs": [
+      "anthropic_claude-sonnet-4.6/run_0",
+      "anthropic_claude-sonnet-4.6/run_1",
+      "anthropic_claude-sonnet-4.6/run_2",
+      "anthropic_claude-sonnet-4.6/run_3",
+      "anthropic_claude-sonnet-4.6/run_4",
+      "anthropic_claude-sonnet-4.6/run_5",
+      "anthropic_claude-sonnet-4.6/run_6",
+      "anthropic_claude-sonnet-4.6/run_7",
+      "anthropic_claude-sonnet-4.6/run_8",
+      "anthropic_claude-sonnet-4.6/run_9",
+      "google_gemini-3-flash-preview/run_0",
+      "google_gemini-3-flash-preview/run_1",
+      "google_gemini-3-flash-preview/run_2",
+      "google_gemini-3-flash-preview/run_4",
+      "google_gemini-3-flash-preview/run_6",
+      "google_gemini-3-flash-preview/run_9",
+      "google_gemma-3-27b-it/run_0",
+      "google_gemma-3-27b-it/run_1",
+      "google_gemma-3-27b-it/run_2",
+      "google_gemma-3-27b-it/run_3",
+      "google_gemma-3-27b-it/run_5",
+      "google_gemma-3-27b-it/run_8",
+      "google_gemma-3-27b-it/run_9"
+    ],
+    "sha256": "9dd710871541aae119ddb9593dcd3aee7bb7b73045259bfe9f83a18c0b0f97cd"
+  },
+  "decision_user_step0_2.txt": {
+    "first_line": "Committed style: risk_off.",
+    "runs": [
+      "openai_gpt-5.4/run_0",
+      "openai_gpt-5.4/run_1",
+      "openai_gpt-5.4/run_2",
+      "openai_gpt-5.4/run_3",
+      "openai_gpt-5.4/run_4",
+      "openai_gpt-5.4/run_5",
+      "openai_gpt-5.4/run_6",
+      "openai_gpt-5.4/run_7",
+      "openai_gpt-5.4/run_8",
+      "openai_gpt-5.4/run_9"
+    ],
+    "sha256": "99849dcad5277c64bee583228b7cd621c7c3f49a73bc51aeffaab2ae01008a23"
+  },
+  "decision_user_step0_3.txt": {
+    "first_line": "Committed style: trend_following.",
+    "runs": [
+      "google_gemini-3-flash-preview/run_3",
+      "google_gemini-3-flash-preview/run_5",
+      "google_gemini-3-flash-preview/run_7",
+      "google_gemini-3-flash-preview/run_8",
+      "google_gemma-3-27b-it/run_4",
+      "google_gemma-3-27b-it/run_6",
+      "google_gemma-3-27b-it/run_7"
+    ],
+    "sha256": "7d34cd83dc436c94f8c88549c19b65585009781a2a757da5403999250ec79f21"
+  }
+}
