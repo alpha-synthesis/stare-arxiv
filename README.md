@@ -216,7 +216,7 @@ bash scripts/reproduce_all.sh
 ```bibtex
 @misc{stare2026,
   title  = {STARE: A Statistical Evaluation Framework for Financial Trading Agents},
-  author = {Bruno Caldas de Souza and Tiago Amaral Penteado de Jesus and Diego Silva Prado and Cristiano Breuel and Ricardo Herrmann and Cristiano Bevitori Maffia De Oliveira},
+  author = {Bruno Caldas de Souza and Tiago Amaral Penteado de Jesus and Diego Silva Prado and Cristiano Breuel and Ricardo Guimar{\~a}es Herrmann and Cristiano Bevitori Maffia De Oliveira},
   year   = {2026},
   note   = {arXiv preprint}
 }
